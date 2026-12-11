@@ -1,0 +1,40 @@
+"""Check the custom Bible pickers without native Android selects."""
+import tempfile
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+
+output=Path(tempfile.mkdtemp(prefix='shalom-selectors-'))
+with sync_playwright() as p:
+    browser=p.chromium.launch()
+    for width,height,theme in [(360,800,'light'),(1280,900,'dark')]:
+        context=browser.new_context(viewport={'width':width,'height':height},color_scheme=theme)
+        page=context.new_page()
+        page.goto('http://localhost:3700/?view=bible')
+        expect(page.locator('.bible-compact-selectors select')).to_have_count(0)
+        page.get_by_role('button',name='Libro de la Biblia',exact=True).click()
+        dialog=page.get_by_role('dialog',name='Encuentra tu lectura')
+        expect(dialog).to_be_visible()
+        page.get_by_role('searchbox',name='Buscar libro, capítulo o versículo').fill('Efesios')
+        dialog.get_by_role('button',name='Efesios 6 capítulos').click()
+        dialog.get_by_role('button',name='Efesios, capítulo 2',exact=True).click()
+        dialog.get_by_role('button',name='Efesios 2:3',exact=True).click()
+        expect(dialog).not_to_be_visible()
+        expect(page.locator('#bible-verse-3')).to_have_attribute('aria-pressed','true')
+        page.get_by_role('button',name='Capítulo de la Biblia',exact=True).click()
+        dialog.get_by_role('button',name='Efesios, capítulo 4',exact=True).click()
+        dialog.get_by_role('button',name='Leer capítulo completo').click()
+        expect(page.locator('.chapterheading h2')).to_have_text('Efesios 4')
+        verse_trigger=page.get_by_role('button',name='Versículo de la Biblia',exact=True)
+        expect(verse_trigger).to_be_enabled()
+        verse_trigger.click()
+        expect(dialog.get_by_role('group',name='Versículos de Efesios 4')).to_be_visible()
+        page.screenshot(path=str(output/f'verses-{width}.png'))
+        page.keyboard.press('Escape')
+        expect(dialog).not_to_be_visible()
+        expect(verse_trigger).to_be_focused()
+        page.get_by_role('button',name='Libro de la Biblia',exact=True).click()
+        page.screenshot(path=str(output/f'books-{width}.png'))
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        context.close()
+    browser.close()
+print(f'PASS: book search, chapter and verse selection, full chapter, Escape, focus, mobile and desktop. Screenshots: {output}')
