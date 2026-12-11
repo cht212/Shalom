@@ -7,5 +7,8 @@ export const churchInfo={
   {name:'Sede Sector 1',url:'https://www.google.com/maps?q=-12.204840660095215,-76.93882751464844&z=17&hl=es'},
  ],
  // Add only official links supplied by the church.
- socialLinks:[{name:'Facebook',url:'https://www.facebook.com/misioncristianashalomves?locale=es_LA'}] as {name:string;url:string}[],
+ socialLinks:[
+  {name:'Facebook',url:'https://www.facebook.com/misioncristianashalomves?locale=es_LA'},
+  {name:'Instagram',url:'https://www.instagram.com/misioncristianashalom/'},
+ ] as {name:string;url:string}[],
 };

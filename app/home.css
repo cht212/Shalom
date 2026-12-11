@@ -36,6 +36,7 @@
 .home-designed .church-social-links{display:block;margin:0;padding-top:22px;border-top:1px solid var(--line)}
 .home-designed .church-social-links a{display:flex;align-items:center;gap:12px;min-height:48px;color:var(--ink);text-decoration:none;border-radius:8px}
 .church-social-links a>img{width:32px;height:32px;flex-shrink:0}
+.church-social-links .home-instagram-icon{flex-shrink:0;color:#b43170}
 .home-designed .church-social-links a>span{flex:1;min-width:0}
 .church-social-links strong{display:block;font-size:12px;font-weight:650;line-height:1.5}
 .church-social-links small{display:block;font-size:11px;line-height:1.5;margin-top:2px;color:var(--muted)}
