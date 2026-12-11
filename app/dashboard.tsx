@@ -15,7 +15,7 @@ type Sector={id:string,name:string};
 type Cell={id:string,name:string,sector:string,leader:string,day:string,address:string};
 type Person={id:string,name:string,phone:string,email:string,cell:string,joined:string};
 type Attendance={id:string,person:string,cell:string,date:string};
-type Report={id:string,cell:string,month:string,notes:string,date:string};
+type Report={id:string,cell:string,month:string,notes:string,date:string,status?:string};
 type Devotion={id:string,person:string,date:string,verse:string,notes:string};
 type Data={sectors:Sector[],cells:Cell[],people:Person[],attendance:Attendance[],reports:Report[],devotions:Devotion[]};
 const empty:Data={sectors:[],cells:[],people:[],attendance:[],reports:[],devotions:[]};
@@ -32,7 +32,7 @@ export default function Dashboard({actor,initialPage='inicio'}:{actor:Actor;init
  const d=demo?exampleData():data;
  const people=d.people.filter(p=>(!cell||p.cell===cell)&&(!sector||d.cells.find(c=>c.id===p.cell)?.sector===sector)&&`${p.name} ${p.phone}`.toLowerCase().includes(query.toLowerCase()));
  const cells=d.cells.filter(c=>(!sector||c.sector===sector)&&`${c.name} ${c.leader}`.toLowerCase().includes(query.toLowerCase()));
- const monthlyPeople=d.people.filter(p=>p.joined.slice(0,7)<=month);const records=d.attendance.filter(a=>a.date.startsWith(month));const newPeople=d.people.filter(p=>p.joined.startsWith(month));const sent=d.cells.filter(c=>d.reports.some(r=>r.cell===c.id&&r.month===month)).length;
+ const monthlyPeople=d.people.filter(p=>p.joined.slice(0,7)<=month);const records=d.attendance.filter(a=>a.date.startsWith(month));const newPeople=d.people.filter(p=>p.joined.startsWith(month));const sent=d.cells.filter(c=>d.reports.some(r=>r.cell===c.id&&r.month===month&&r.status==='sent')).length;
  const activePeople=new Set(records.map(a=>a.person)).size;const participation=monthlyPeople.length?Math.round(activePeople/monthlyPeople.length*100):0;
  const currentCell=d.cells.find(c=>c.id===selected);
  function go(id:string){setPage(id);setQuery('');setSector('');setCell('')}

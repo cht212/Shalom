@@ -8,3 +8,16 @@ assert.deepEqual([...visibleCells({...base,role:'sector_leader'},data)],['c1']);
 for(const role of ['admin','cell_leader','sector_leader','pastor'])assert.equal(canAccessPanel(role),true);
 for(const role of ['disciple','pending'])assert.equal(canAccessPanel(role),false);
 console.log('PASS: authorization scopes and management panel restricted to leaders, pastors and administrator.');
+// Every role must retain its scope, including accounts without assignments.
+const workflow={...data,reports:[{cell:'c1',status:'draft'},{cell:'c1',status:'sent'},{cell:'c2',status:'sent'}]};
+assert.equal(scopedData({...base,role:'pastor'},workflow).reports.length,2);
+assert.equal(scopedData({...base,role:'cell_leader'},workflow).reports.length,2);
+assert.equal(scopedData({...base,role:'sector_leader'},workflow).reports.length,2);
+assert.equal(scopedData({...base,role:'admin'},workflow).reports.length,3);
+for(const role of ['cell_leader','sector_leader','disciple','pending']){
+ const unassigned={...base,role,cell:null,sector:null,person:null};
+ assert.equal(visibleCells(unassigned,workflow).size,0);
+ assert.equal(scopedData(unassigned,workflow).people.length,0);
+ assert.equal(canReview(unassigned,'c1',workflow),false);
+}
+console.log('PASS: report visibility and unassigned roles preserve access boundaries.');

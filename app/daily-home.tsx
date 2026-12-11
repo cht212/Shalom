@@ -3,7 +3,7 @@
 import {useEffect,useState} from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import {ArrowRight,ArrowUpRight,Church,LayoutDashboard,Sunrise} from 'lucide-react';
+import {ArrowRight,ArrowUpRight,Church,LayoutDashboard,MapPin,Sunrise} from 'lucide-react';
 import {readBibleBook} from '../lib/bible-client';
 import type {Actor} from '../lib/access';
 import books from '../public/bible/books.json';
@@ -36,6 +36,7 @@ export default function DailyHome({onRead,actor}:{onRead:(book:string,chapter:nu
   <section className="home-community" aria-labelledby="home-community-title">
    <div className="home-community-heading"><span className="home-church-icon"><Church size={22}/></span><span className="home-kicker">SOMOS SHALOM</span></div>
    <div className="home-community-message"><h2 id="home-community-title">Una iglesia. <span>Una familia.</span></h2><p>Compartimos la fe y caminamos juntos.</p><span className="home-church-name">{churchInfo.name}</span></div>
+   <section className="home-locations" aria-labelledby="home-locations-title"><h3 id="home-locations-title">Nuestras sedes</h3>{churchInfo.locations.map(location=><a key={location.name} href={location.url} target="_blank" rel="noopener noreferrer"><MapPin size={18} aria-hidden="true"/><span>{location.name}<small>Ver ubicación en Google Maps</small></span><ArrowUpRight size={16} aria-hidden="true"/></a>)}</section>
    {churchInfo.socialLinks.length>0&&<div className="church-social-links">{churchInfo.socialLinks.map(link=><a key={link.url} href={link.url} target="_blank" rel="noreferrer"><Image src="/branding/facebook-primary.png" alt="" width={32} height={32}/><span><strong>Síguenos en {link.name}</strong><small>Conoce nuestra comunidad</small></span><ArrowUpRight size={18}/></a>)}</div>}
    <InstallShalom/>
   </section>

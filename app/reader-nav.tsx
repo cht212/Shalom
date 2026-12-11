@@ -4,7 +4,7 @@ import {useEffect,useRef} from 'react';
 import Link from 'next/link';
 import {BookOpen,Bookmark,LayoutDashboard,LogIn,PenLine,UserRound,Home} from 'lucide-react';
 import {useSession} from './use-session';
-import type {Actor} from '../lib/access';
+import {canAccessPanel,type Actor} from '../lib/access';
 
 export default function ReaderNav({actor,sessionLoading=false,view,onHome,onRead,onSaved,onDevotional}:{actor:Actor|null;sessionLoading?:boolean;view:'home'|'bible'|'saved'|'devotional'|'profile';onHome:()=>void;onRead:()=>void;onSaved:()=>void;onDevotional:()=>void}){
  const {studyOwner}=useSession();
@@ -22,6 +22,6 @@ export default function ReaderNav({actor,sessionLoading=false,view,onHome,onRead
   <button className={'web-only-nav-item '+(view==='home'?'current':'')} aria-current={view==='home'?'page':undefined} onClick={onHome}><Home size={19}/><span>Inicio</span></button>
   <button className={'web-only-nav-item '+(view==='saved'?'current':'')} aria-current={view==='saved'?'page':undefined} onClick={onSaved}><Bookmark size={19}/><span>Guardados</span></button>
   <button className={'web-only-nav-item '+(view==='bible'?'current':'')} aria-current={view==='bible'?'page':undefined} onClick={onRead}><BookOpen size={19}/><span>Biblia</span></button>
-  {actor?<Link className="web-only-nav-item web-account-link" href="/panel"><LayoutDashboard size={19}/><span>Mi panel</span></Link>:<Link className="web-only-nav-item web-account-link" href="/ingresar?return_to=/panel"><LogIn size={19}/><span>Iniciar sesión</span></Link>}
+  {actor?<Link className="web-only-nav-item web-account-link" href={canAccessPanel(actor.role)?'/panel':'/perfil'}>{canAccessPanel(actor.role)?<LayoutDashboard size={19}/>:<UserRound size={19}/>}<span>{canAccessPanel(actor.role)?'Mi panel':'Mi perfil'}</span></Link>:<Link className="web-only-nav-item web-account-link" href="/ingresar?return_to=/panel"><LogIn size={19}/><span>Iniciar sesión</span></Link>}
  </div></nav>;
 }
