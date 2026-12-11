@@ -11,12 +11,19 @@ with sync_playwright() as p:
         page=context.new_page()
         page.goto('http://localhost:3700')
         nav=page.get_by_role('navigation',name='Navegación principal')
-        for name in ['Biblia','Guardados','Inicio']:
+        expect(page.locator('.reader-header-search')).not_to_be_visible()
+        for name in ['Biblia','Sedes','Anuncios','Nuestra iglesia']:
             expect(nav.locator('.app-only-nav-item:visible')).to_have_count(0)
             expect(nav.locator('.web-only-nav-item:visible')).to_have_count(4)
             link=nav.get_by_role('link',name=name,exact=True)
             link.click()
-            expect(nav.get_by_role('link',name=name,exact=True)).to_have_attribute('aria-current','page')
+            if name=='Biblia':
+                expect(nav.get_by_role('link',name=name,exact=True)).to_have_attribute('aria-current','page')
+                expect(page.locator('.reader-header-search')).to_be_visible()
+            else:
+                expect(page.locator('.reader-header-search')).not_to_be_visible()
+                target={'Sedes':'sedes','Anuncios':'anuncios','Nuestra iglesia':'iglesia'}[name]
+                expect(page.locator('#'+target)).to_be_in_viewport()
             expect(nav.locator('.app-only-nav-item:visible')).to_have_count(0)
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         header=page.locator('.readerheader').bounding_box()
@@ -25,7 +32,7 @@ with sync_playwright() as p:
         assert nav_box['y']>=header['y'] and nav_box['y']+nav_box['height']<=header['y']+header['height']
         assert nav_box['x']+nav_box['width']<=actions['x']
         page.screenshot(path=str(output/f'web-{width}.png'))
-        nav.get_by_role('link',name='Iniciar sesión').click()
+        page.get_by_role('link',name='Mi Shalom',exact=True).click()
         expect(page).to_have_url(__import__('re').compile('/ingresar'))
         context.close()
     for installed in [False,True]:

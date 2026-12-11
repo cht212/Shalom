@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {ArrowRight,BookOpen,LayoutDashboard,LibraryBig,LogOut,PenLine,ShieldCheck,UserRound} from 'lucide-react';
+import {ArrowRight,BookOpen,Bookmark,LayoutDashboard,LibraryBig,LogOut,PenLine,ShieldCheck,UserRound} from 'lucide-react';
 import ProfileNavigation from '../profile-navigation';
 import ProfileWorkspace from '../profile-workspace';
 import ProfileQrGenerator from '../profile-qr-generator';
@@ -44,6 +44,7 @@ export default async function Profile(){
    <UpdateShalom/>
    {canGenerateRegistration&&<ProfileQrGenerator cells={registrationCells}/>}
    <div className="profilelinks">
+    <Link className="panel" href="/?view=saved"><Bookmark size={23}/><span><b>Mis guardados</b><small>Vuelve a tus pasajes y marcadores.</small></span><ArrowRight size={19}/></Link>
     {canAccessPanel(a.role)&&<Link className="panel" href="/panel">
      <LayoutDashboard size={23}/><span><b>Mi panel</b><small>Accede a las opciones de tu rol.</small></span><ArrowRight size={19}/>
     </Link>}
