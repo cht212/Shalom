@@ -20,6 +20,11 @@ with sync_playwright() as p:
             if name=='Biblia':
                 expect(nav.get_by_role('link',name=name,exact=True)).to_have_attribute('aria-current','page')
                 expect(page.locator('.reader-header-search')).to_be_visible()
+            elif name=='Sedes':
+                expect(page).to_have_url('http://localhost:3700/sedes')
+                expect(page.get_by_role('heading',name='Un lugar para encontrarnos.')).to_be_visible()
+                expect(nav.get_by_role('link',name='Sedes',exact=True)).to_have_attribute('aria-current','page')
+                expect(page.locator('iframe')).to_have_count(3)
             else:
                 expect(page.locator('.reader-header-search')).not_to_be_visible()
                 target={'Sedes':'sedes','Anuncios':'anuncios','Nuestra iglesia':'iglesia'}[name]

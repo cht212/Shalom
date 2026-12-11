@@ -22,10 +22,8 @@ with sync_playwright() as p:
         assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
         assert page.locator('.app-launch-screen').count() == 0
         locations = page.locator('.home-locations a')
-        assert locations.count() == 3
-        assert locations.nth(0).get_attribute('href') == 'https://www.google.com/maps?q=-12.2319599,-76.9492236&z=17&hl=es'
-        assert locations.nth(1).get_attribute('href') == 'https://www.google.com/maps/search/Pacha%20Eventos/@-12.20736623,-76.95069487,17z?hl=es'
-        assert locations.nth(2).get_attribute('href') == 'https://www.google.com/maps?q=-12.204840660095215,-76.93882751464844&z=17&hl=es'
+        assert locations.count() == 1
+        assert locations.nth(0).get_attribute('href') == '/sedes'
         if installed and nav:
             assert card['y'] + card['height'] <= nav['y'], 'Daily card overlaps navigation'
         context.close()

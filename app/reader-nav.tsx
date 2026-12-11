@@ -6,7 +6,7 @@ import {BookOpen,Bookmark,LogIn,PenLine,UserRound,Home} from 'lucide-react';
 import {useSession} from './use-session';
 import type {Actor} from '../lib/access';
 
-export default function ReaderNav({actor,sessionLoading=false,view,onHome,onRead,onSaved,onDevotional}:{actor:Actor|null;sessionLoading?:boolean;view:'home'|'bible'|'saved'|'devotional'|'profile';onHome:()=>void;onRead:()=>void;onSaved:()=>void;onDevotional:()=>void}){
+export default function ReaderNav({actor,sessionLoading=false,view,onHome,onRead,onSaved,onDevotional}:{actor:Actor|null;sessionLoading?:boolean;view:'home'|'bible'|'saved'|'devotional'|'profile'|'locations';onHome:()=>void;onRead:()=>void;onSaved:()=>void;onDevotional:()=>void}){
  const {studyOwner}=useSession();
  const shell=useRef<HTMLElement>(null);
  useEffect(()=>{let frame=0;let previous=-1;let closed=false;const measure=()=>{if(frame||closed)return;frame=requestAnimationFrame(()=>{frame=0;if(closed)return;const height=shell.current?Math.ceil(shell.current.getBoundingClientRect().height):0;if(height===previous)return;previous=height;document.documentElement.style.setProperty('--reader-nav-height',height+'px')})};measure();document.fonts?.ready.then(measure);window.addEventListener('resize',measure);return()=>{closed=true;cancelAnimationFrame(frame);window.removeEventListener('resize',measure)}},[actor?.role]);
@@ -20,7 +20,7 @@ export default function ReaderNav({actor,sessionLoading=false,view,onHome,onRead
   {sessionLoading&&!actor?<span className="app-only-nav-item reader-nav-placeholder" role="status" aria-label="Cargando sesión"/>:actor||studyOwner?<Link className={'app-only-nav-item '+(view==='profile'?'current':'')} href="/perfil" aria-current={view==='profile'?'page':undefined}><UserRound size={21}/><span>Perfil</span></Link>:<Link className="app-only-nav-item" href="/ingresar?return_to=/"><LogIn size={21}/><span>Entrar</span></Link>}
 
   <Link className="web-only-nav-item" href="/#iglesia">Nuestra iglesia</Link>
-  <Link className="web-only-nav-item" href="/#sedes">Sedes</Link>
+  <Link className={'web-only-nav-item '+(view==='locations'?'current':'')} aria-current={view==='locations'?'page':undefined} href="/sedes">Sedes</Link>
   <Link className="web-only-nav-item" href="/#anuncios">Anuncios</Link>
   <Link className={'web-only-nav-item '+(view==='bible'?'current':'')} aria-current={view==='bible'?'page':undefined} href="/?view=bible">Biblia</Link>
  </div></nav>;

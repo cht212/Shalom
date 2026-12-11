@@ -8,7 +8,7 @@ import ReaderNav from './reader-nav';
 import ThemeToggle from './theme-toggle';
 import HeaderSearch from './header-search';
 
-type ReaderView='home'|'bible'|'saved'|'devotional'|'profile';
+type ReaderView='home'|'bible'|'saved'|'devotional'|'profile'|'locations';
 
 export default function ReaderHeader({actor,sessionLoading=false,view,onSearch,onHome,onRead,onSaved,onDevotional}:{actor:Actor|null;sessionLoading?:boolean;view:ReaderView;onSearch?:(query:string)=>void;onHome:()=>void;onRead:()=>void;onSaved:()=>void;onDevotional:()=>void}){
  const header=useRef<HTMLElement>(null);
