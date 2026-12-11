@@ -1,0 +1,10 @@
+.login-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.login-heading .eyebrow{margin:0}
+.login-network{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid var(--line);border-radius:999px;font-size:11px;color:var(--olive);background:var(--olive-light)}
+.login-network i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.login-network.is-offline{color:var(--gold-ink);background:var(--gold-light)}
+.loginform .login-submit{display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px}
+.login-spinner{width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:login-spin .75s linear infinite}
+.loginform .login-progress{min-height:40px;margin:0;font-size:12px;line-height:1.6;color:var(--muted)}
+@keyframes login-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.login-spinner{animation:none;border-style:dotted}}

@@ -62,7 +62,7 @@ export default function PwaRuntime({children}:{children:React.ReactNode}){
   try{await install.prompt();await install.userChoice;setInstall(null)}catch{installDialog.current?.showModal();}
  }
  function applyUpdate(value:ServiceWorkerRegistration){if(value.waiting){applying.current=true;value.waiting.postMessage({type:'APPLY_UPDATE'})}}
- const privateSection=pathname!=='/'&&pathname!=='/offline';
+ const privateSection=pathname!=='/'&&pathname!=='/offline'&&pathname!=='/ingresar';
  return <PwaInstallContext.Provider value={{installed,requestInstall,openUpdates:()=>setUpdaterOpen(true)}}>
   <LaunchScreen/>
   {!online&&<div className="pwa-banner" role="status">Sin conexión · Biblia y guardados disponibles en este dispositivo. Los formularios necesitan internet.</div>}
