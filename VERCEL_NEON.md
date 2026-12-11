@@ -46,6 +46,10 @@ ALTER TABLE invites ALTER COLUMN expires TYPE BIGINT;
 
 ## Crear las primeras cuentas
 
+Para agregar un administrador de recuperación a una base de Shalom ya existente, configura su `DATABASE_URL` local y ejecuta `node scripts/create-recovery-admin.mjs`. El script crea únicamente `admin.nuevo`, imprime una clave aleatoria una sola vez y no modifica cuentas previas. Se detiene si faltan tablas de Shalom, la comunidad o si ese usuario ya existe. No inicializa una base vacía ni debe apuntarse a bases de otros proyectos.
+
+Los administradores pueden eliminar otras cuentas desde Accesos y roles, escribiendo el usuario exacto en la confirmación. La operación revoca sesiones, credenciales e invitaciones, conserva personas, informes y devocionales, y no permite borrar la propia cuenta ni dejar la comunidad sin administrador activo. No se ha ejecutado ninguna eliminación durante la implementación.
+
 La base de datos no crea usuarios automáticamente. Si Neon todavía no tiene cuentas, puedes crear el administrador principal y los dos líderes de célula del Sector 6 desde una terminal Windows, apuntando el script a la misma base Neon de producción:
 
 1. En la raíz del proyecto, crea temporalmente `.env.local` con `DATABASE_URL` de Neon. No publiques ni compartas ese archivo.

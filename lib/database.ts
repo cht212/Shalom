@@ -26,9 +26,10 @@ export type Statement = {
   run: () => Promise<{ meta: { changes: number } }>;
 };
 
-function statement(source: string, values: unknown[] = []): Statement {
-  const bind = (...next: unknown[]) => statement(source, next);
-  const query = async () => client().unsafe(postgresSql(source), values as Array<string | number | null>) as unknown as Promise<QueryResult>;
+type Execute=(source:string,values:Array<string|number|null>)=>Promise<QueryResult>;
+function statement(source: string, values: unknown[] = [], execute?:Execute): Statement {
+  const bind = (...next: unknown[]) => statement(source, next,execute);
+  const query = async () => execute?execute(postgresSql(source),values as Array<string|number|null>):client().unsafe(postgresSql(source), values as Array<string | number | null>) as unknown as Promise<QueryResult>;
   return {
     bind,
     async first<T>() { return ((await query())[0] as T | undefined) ?? null; },
@@ -39,6 +40,9 @@ function statement(source: string, values: unknown[] = []): Statement {
 
 export function db() {
   return {
+    async atomic<T>(operation:(prepare:(source:string)=>Statement)=>Promise<T>):Promise<T>{
+      return await client().begin(async transaction=>operation(source=>statement(source,[],(sql,values)=>transaction.unsafe(sql,values) as unknown as Promise<QueryResult>))) as T;
+    },
     prepare: (sql: string) => statement(sql),
     async batch(statements: Statement[]) { return Promise.all(statements.map((item) => item.run())); },
     async transaction(commands:Array<{sql:string;values:Array<string|number|null>}>){

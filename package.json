@@ -10,7 +10,7 @@
     "build": "next build && node scripts/build-pwa.mjs",
     "start": "next start",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
-    "test": "node --test tests/access.mjs tests/daily-verse.mjs tests/pwa.mjs tests/devotional-voice.mjs tests/bible-reference.mjs tests/formation.mjs",
+    "test": "node --test tests/access.mjs tests/accounts-delete.mjs tests/daily-verse.mjs tests/pwa.mjs tests/devotional-voice.mjs tests/bible-reference.mjs tests/formation.mjs",
     "check": "npm run test && npm run build",
     "db:generate": "drizzle-kit generate",
     "db:push": "node scripts/db-push.mjs",
