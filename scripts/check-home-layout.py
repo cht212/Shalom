@@ -14,6 +14,7 @@ with sync_playwright() as p:
         page = context.new_page()
         page.goto('http://localhost:3700')
         page.locator('.home-verse q').wait_for()
+        page.locator('.app-launch-screen').wait_for(state='detached')
         page.screenshot(path=str(output / f'home-{width}-{installed}.png'))
         card = page.locator('.home-verse').bounding_box()
         nav = page.locator('.reader-nav-shell').bounding_box()

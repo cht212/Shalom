@@ -6,6 +6,7 @@ import {isOnline,useOnline} from './use-online';
 import {OfflineMessage} from './online-only';
 import {PwaInstallContext} from './pwa-install';
 import AppUpdater from './app-updater';
+import LaunchScreen from './launch-screen';
 
 type InstallEvent=Event&{prompt:()=>Promise<void>;userChoice:Promise<{outcome:'accepted'|'dismissed'}>};
 export default function PwaRuntime({children}:{children:React.ReactNode}){
@@ -63,6 +64,7 @@ export default function PwaRuntime({children}:{children:React.ReactNode}){
  function applyUpdate(value:ServiceWorkerRegistration){if(value.waiting){applying.current=true;value.waiting.postMessage({type:'APPLY_UPDATE'})}}
  const privateSection=pathname!=='/'&&pathname!=='/offline';
  return <PwaInstallContext.Provider value={{installed,requestInstall,openUpdates:()=>setUpdaterOpen(true)}}>
+  <LaunchScreen/>
   {!online&&<div className="pwa-banner" role="status">Sin conexión · Biblia y guardados disponibles en este dispositivo. Los formularios necesitan internet.</div>}
   {update&&<div className="pwa-banner" role="status">Hay una actualización disponible <button className="outline" onClick={()=>{if(registration)applyUpdate(registration)}}>Actualizar ahora</button><small>La aplicación se recargará. Termina tus formularios antes de actualizar.</small></div>}
   {!online&&privateSection?<main><OfflineMessage/></main>:children}
